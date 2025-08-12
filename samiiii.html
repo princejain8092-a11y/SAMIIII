@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Special Message</title>
+<style>
+body, html {
+    margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif;
+}
+.lock-screen, .main-screen {
+    position: relative; /* for overlay */
+    height: 100%;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Background images */
+.lock-screen {
+    background: url('password-bg.jpg') no-repeat center center/cover;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+}
+.main-screen {
+    display: none; 
+    background: url('main-bg.jpg') no-repeat center center/cover;
+}
+
+/* Dark overlay */
+.lock-screen::before, .main-screen::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* Content above overlay */
+.lock-box, #mainScreen > * {
+    position: relative;
+    z-index: 1;
+}
+
+.lock-box {
+    background: rgba(0,0,0,0.6); 
+    padding: 20px; 
+    border-radius: 10px; 
+    color: white; 
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+    box-sizing: border-box;
+}
+
+/* Stylish font for headings */
+h1, h2 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: #ffe6f0;
+    text-shadow: 1px 1px 3px #aa5273;
+    margin-bottom: 20px;
+}
+
+/* Bigger input box */
+input[type="password"] {
+    font-size: 1.5rem;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #ff7eb9;
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="password"]:focus {
+    border-color: #ff4d94;
+    outline: none;
+}
+
+/* Stylish bigger buttons */
+button {
+    background: linear-gradient(135deg, #ff7eb9, #ff65a3);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 102, 170, 0.4);
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff4d94, #ff1a75);
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(255, 51, 140, 0.6);
+}
+
+/* Make the main buttons container nicely spaced */
+#mainScreen > button {
+    min-width: 220px;
+    margin: 15px;
+}
+
+.hidden { display: none; }
+.fade { animation: fade 1s ease-in-out; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.slideshow video {
+    width: 80%;
+    max-height: 70vh;
+    border-radius: 10px;
+}
+
+/* Scrollable message container */
+#message {
+  max-height: 75vh;          /* Up to 75% viewport height */
+  overflow-y: auto;          /* Scroll if content overflows */
+  background: rgba(0, 0, 0, 0.7); /* Darker background for readability */
+  border-radius: 12px;
+  padding: 25px 30px;
+  margin: 0 auto 40px auto; /* bottom margin */
+  max-width: 700px;
+  box-sizing: border-box;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+}
+
+#typedText {
+  font-size: 1.25rem;
+  font-family: 'Georgia', serif;
+  white-space: pre-wrap;
+  text-align: left;
+  line-height: 1.6;
+  margin: 0;
+  color: #ffe6f0;
+}
+</style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+    <div class="lock-box">
+        <h2>Enter Password</h2>
+        <input type="password" id="password" autocomplete="off" autofocus />
+        <br /><br />
+        <button onclick="checkPassword()">Unlock</button>
+    </div>
+</div>
+
+<div class="main-screen" id="mainScreen">
+    <h1>Choose an Option</h1>
+    <button onclick="showMessage()">💌 Read Message</button>
+    <button onclick="showSlideshow()">📸 View Memories</button>
+
+    <div id="message" class="hidden fade">
+        <p id="typedText"></p>
+    </div>
+
+    <div id="slideshow" class="hidden fade slideshow">
+        <video id="memoriesVideo" controls>
+            <source src="memories_video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+<script>
+const correctPassword = "29";
+
+function checkPassword() {
+    const entered = document.getElementById('password').value;
+    if (entered === correctPassword) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('mainScreen').style.display = 'block';
+    } else {
+        alert("Wrong password!");
+    }
+}
+
+function showMessage() {
+    hideAll();
+    document.getElementById('message').classList.remove('hidden');
+    const message = `Hii samiii❤️,
+It took me days and hours to code this but eventually I did after all ,I hope you like this and smile after all❤️
+Samiii there is so much I want to say to you, but sometimes words aren’t enough and sometimes time is not,
+It’s being so different and difficult for me kaafi time se but all that is holding me is just your presence here samiii❤️
+My eyes and heart is not able to still see u with someone like this but somewhere I’m trying my best because it is important for you and you are happy also🥺
+I know that I’m not your priority anymore, I know I’m not your love anymore samiii, I know I’m not someone with whom u can spend the whole dayyy, I know I’ve started to become just a small part of your day🥺
+But I really want u to know samii, u will always be the same for me hamesha ❤️
+Always the way I’ve kept u with me with all my love and efforts, with all my care for you samiiii❤️🥺
+I know that sometimes I’m not strong enough to hold myself up but I promise I’ll learn it soon samiiii❤️
+I’m sorry for hurting you unintentionally so many times, I’m sorry for being a tension on youuuu , I’m sorry for not loving u in the most complete way ever and sorry for making u feel anything bad🥺
+I’m sorry for everything samiiiii, sorry for still being like I’ve the same thing with you🥺
+I promise samiii, I’ll improve myself so much that someday u will be happy and feel good to have me in your love as anyone❤️
+I pinky promise to be your person always, to be with you always and love you the same like I’ve always did and make u feel special in the every possible way samiiii❤️🥺
+I don’t have the energy to live a day without youuu , I can’t do it ever samiii🥺
+I loved u samiii samiii when I was not looking for love and I feel like I’m loosing you when I’m completely in love 🥺
+I know we don’t get time to share our day , but I really hope we do ❤️
+I know we don’t get time to just eat food together peacefully without tension and without going to college but I really hope we do❤️
+I know we don’t get time to just talk nonsense for hours without tension but I really hope we do❤️
+I know we don’t get time to sit together alone but I really hope we do ❤️
+I know we don’t get time to cherish our memories together but I really hope we do❤️
+I know we don’t get time for us but I really hope we do❤️
+
+I know we don’t get or have time samiii, But I really we do❤️
+I love you samii, I love you my babydoll❤️
+I really wished I could love you more my forever Mrs.Shrimal❤️
+You will be forever inside my heart baby❤️
+You mean so much to me that I can never say in words or express in any wayyy🥺
+Be with me always, I’m a fragile when it comes to you, I’m a crybaby when it comes to u🥺❤️
+I’ll always love you the same samiiiii🤌🏻❤️
+I LOVE YOU!!!!!!!!!!!!!!!!!!!❤️`;
+    startTyping(message, "typedText", 50);
+}
+
+function startTyping(text, elementId, speed) {
+    let i = 0;
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    function type() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+function showSlideshow() {
+    hideAll();
+    const video = document.getElementById('memoriesVideo');
+    document.getElementById('slideshow').classList.remove('hidden');
+    video.currentTime = 0;
+    video.play();
+}
+
+function hideAll() {
+    document.querySelectorAll('#mainScreen > div').forEach(div => {
+        if (!div.classList.contains('hidden')) div.classList.add('hidden');
+    });
+    const video = document.getElementById('memoriesVideo');
+    if (!video.paused) {
+        video.pause();
+    }
+}
+
+document.getElementById('password').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkPassword();
+});
+</script>
+
+</body>
+</html>
